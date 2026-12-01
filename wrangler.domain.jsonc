@@ -1,16 +1,16 @@
+// Copia de wrangler.jsonc, por si el Deploy command de Cloudflare todavía usa este archivo.
 {
-  // Configuración para cuando hetor.dev ya esté en tu cuenta de Cloudflare.
-  // Build command:  VITE_BASE_PATH=/tools/markdown/ npm run build
-  // Deploy command: npx wrangler deploy -c wrangler.domain.jsonc
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "markdown-md-converter",
-  "compatibility_date": "2026-11-06",
-  "assets": {
-    "directory": "./dist",
-    // Los archivos quedan en la raíz de dist; Cloudflare los sirve bajo /tools/markdown
-    "base_path": "/tools/markdown"
-  },
-  // Ruta con prioridad sobre el Custom Domain de hetor.dev (que atiende el Worker "hetor").
+  // También se publica en hetor.dev/tools/markdown/ (la ruta tiene prioridad sobre el Worker "hetor").
+  "main": "./worker.js",
   "routes": [{ "pattern": "hetor.dev/tools/markdown*", "zone_name": "hetor.dev" }],
+  "workers_dev": true,
+  "compatibility_date": "2026-11-06",
+  "assets": { "binding": "ASSETS", "run_worker_first": true,
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
   "observability": {
     "logs": { "enabled": true, "invocation_logs": true, "persist": true }
   }

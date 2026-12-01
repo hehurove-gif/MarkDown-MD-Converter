@@ -52,13 +52,9 @@ La app se sirve como Worker con archivos estáticos (`wrangler.jsonc`). Conecta 
 
 Opcional: variable de entorno `NODE_VERSION=20`. Cada push a la rama principal despliega solo.
 
-## Cuando `hetor.dev` esté en Cloudflare (hetor.dev/tools/markdown)
+## hetor.dev/tools/markdown
 
-1. En Cloudflare → Worker `markdown-md-converter` → Settings → Build: variable `VITE_BASE_PATH=/tools/markdown/`
-   y Deploy command `npx wrangler deploy -c wrangler.domain.jsonc`.
-2. Lanza un nuevo despliegue. La ruta `hetor.dev/tools/markdown*` tiene prioridad sobre el Worker de Hetor.
-
-Probar en local: `VITE_BASE_PATH=/tools/markdown/ npm run build`.
+`wrangler.jsonc` publica la app en `https://hetor.dev/tools/markdown/` y la mantiene en su URL `workers.dev`. `worker.js` quita el prefijo antes de buscar cada archivo. No requiere variables ni cambios en el panel (Deploy command: `npx wrangler deploy`).
 
 ## Notas
 - Para texto estructurado, la app intenta convertir párrafos, listas, títulos y bloques legibles en una versión más amigable para IA.
